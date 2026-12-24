@@ -24,5 +24,11 @@ CLIENT_URL=http://localhost:5173
 JWT_SECRET=change_this_secret
 ```
 
+## Deploy on Vercel
+1. Create a free **MongoDB Atlas** cluster (Network Access → `0.0.0.0/0`), get the `mongodb+srv://...` URI.
+2. Import `thegauravkuntal/Restro-backend` in Vercel (Root Directory: repo root).
+3. Add Environment Variables: `MONGO_URI` (Atlas URI), `JWT_SECRET` (any long random string), `CLIENT_URL` (your frontend Vercel URL).
+4. Deploy, then seed the deployed DB once by temporarily setting `MONGO_URI` to the Atlas URI in your local `.env` and running `npm run seed` (then restore local URI).
+
 ## Modules
 Auth & roles, users, categories, menu, tables, orders (auto bill generation, KOT status, waiter-view), customers, inventory, suppliers, purchases, reservations, settings, dashboard summary & reports.

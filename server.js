@@ -26,7 +26,11 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-connectDB();
+// Ensure DB is connected for every request (cached promise; works on local and Vercel serverless)
+app.use(async (req, res, next) => {
+  try { await connectDB(); next(); }
+  catch (e) { res.status(500).json({ message: `Database connection failed: ${e.message}` }); }
+});
 
 app.get('/', (req, res) => {
   res.json({ name: 'Restrosoft API', status: 'running' });
@@ -51,6 +55,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: err.message || 'Server error' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Restrosoft API running on port ${PORT}`);
-});
+export default app;
+
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`Restrosoft API running on port ${PORT}`);
+  });
+}
