@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import Supplier from '../models/Supplier.js';
+import { protect, authorize } from '../middleware/auth.js';
+const router = Router();
+router.use(protect);
+router.use(authorize('owner', 'manager', 'cashier'));
+router.get('/', async (req, res) => res.json(await Supplier.find().sort({ name: 1 })));
+router.post('/', async (req, res) => { try { res.status(201).json(await Supplier.create(req.body)); } catch (e) { res.status(400).json({ message: e.message }); } });
+router.put('/:id', async (req, res) => { try { res.json(await Supplier.findByIdAndUpdate(req.params.id, req.body, { new: true })); } catch (e) { res.status(400).json({ message: e.message }); } });
+router.delete('/:id', async (req, res) => { await Supplier.findByIdAndDelete(req.params.id); res.json({ message: 'Deleted' }); });
+export default router;
